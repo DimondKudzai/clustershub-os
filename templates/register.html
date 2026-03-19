@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="Welcome, Register, Free Account" />
+  <meta name="description" content="Welcome, Join Clusters Hub now " />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Clusters Hub</title>
+  <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+
+ <center>
+ <img src="{{url_for('static', filename='banner.jpg')}}" style="width: 100%;border-radius: 10px;">
+ </center>
+ 
+
+ <div class="hero" style="background: url('{{url_for('static', filename='')}}') center/cover no-repeat;
+ border-radius: 10px; font: weght: 400;padding: 15px;">
+ 
+
+ <h3 style="purple">
+ Where ideas and teams meet, <a href="{{ url_for('about') }}" > 
+ <u>Learn more</u> </a>
+ </h3> ,
+ 
+ <p style="padding: +15px;">
+ Already have an account?
+ <a href="{{ url_for('login') }}" >
+ <strong>Login</strong>
+ </a>
+ </p>
+
+ </div>
+ 
+ <br>
+ 
+ <center>
+ {% if notice %}
+ <section style="color: red; border: 1px solid red">
+ <i >{{ notice }}</i>
+ 
+ {% endif %}
+ </section>
+ </center>
+ <br>
+ 
+ 
+ <section class="create-cluster">
+<h2>Create account</h2>
+<form action="{{ url_for('register') }}" method="POST">
+  <strong>Username</strong>
+  <input type="text" name="username" placeholder="Preferred Username"><br>
+  <strong>Full Name</strong>
+  <input type="text" name="full_name" placeholder="Full Name"><br>
+  <strong>Email</strong>
+  <input type="email" name="email" placeholder="Email"><br>
+  <strong>Location</strong>
+  <input type="text" name="location" placeholder="Location"><br><br>
+  <strong>About</strong>
+  <textarea name="description" placeholder="About you"></textarea><br><br>
+  <strong>Key Skills</strong>
+  
+ <div class="tag-input-container">
+ <ul id="tag-list"></ul>
+ <input type="text" id="tag-input" placeholder=" Add upto 3 skills you offer" autocomplete="off" />
+ <input type="hidden" name="skills" id="skills-input" />
+ <ul id="suggestions"></ul>
+ </div>
+ 
+  <br>
+  <strong>Password</strong>
+  <input type="password" name="password" placeholder="Password"><br>
+  <strong>Confirm Password</strong>
+  <input type="password" name="confirm_password" placeholder="Confirm Password"><br>
+  <strong>Password Hint <small>(future password recovery)</small></strong>
+  <input type="text/number" name="password_recovery" placeholder="Password Hint must be secure"><br>
+  
+  <em> By Clicking register confirms that you agree to our <a href="{{ url_for('terms') }}">Terms and Conditions.</a></em><br>
+  
+  <button class="dashboardBtn" type="submit"> Register </button>
+</form>
+
+</section>
+
+ 
+{% include 'partials/footer.html' %}
+
+<script>
+const availableTags = {{ suggested_skills | tojson }};
+
+</script>
+  
+<script type="text/javascript" src="{{url_for('static', filename='createCluster.js')}}"></script>
+<script type="text/javascript" src="{{url_for('static', filename='main.js')}}"></script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Cluster conversation, group chat" />
+    <meta name="description" content="Private Cluster chat" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluster | Chat </title>
+    <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}">
+    <style>
+        small, b{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    {% include 'partials/header.html' %}
+    <div class="" style="width: 100%">
+        <section style="padding: 5px;border: none;" class="create-cluster">
+            <center>
+            <a href="{{ url_for('getCluster', id=cluster.id) }}">
+                <h2>{{ cluster.name }} </a>💬 </h2>
+                <p style="color: black">
+                {{ cluster.target }} 
+                <br>
+                <a href="#start-thread" >
+                <button class="dashboardBtn">Jumb to Start Thread 📢</button></p>
+                </a>
+                </p>
+            </center>
+        </section>
+        <br>
+        <p>
+        🪂 <a href="#start-thread" >Jumb to New
+        </p>
+        
+        </a>
+   {% for thread in conversations %}
+   <div style=" ">
+   <section style="color: black">
+   <section>
+   <div class="thread">
+   <strong style="font-size:20px; color: green;"> 📢 {{ thread.title }}</strong>
+   <span> by <a href="{{ url_for('getUser', user_id=thread.author_id) }}" style="color: blue">@{{ thread.author_name }}</a></span>
+   <br>
+   <p>
+   <strong style="font-size: 1.2em;">
+   {{ thread.body | linkify }}
+   </strong>
+   </p>
+   <b>{{ thread.created | naturaltime }}</b>
+   </section>
+   <div class="comments">
+   <br><br>
+   <h3>🗣 ️Comments</h3>
+   {% for comment in thread.comments %}
+   <section style="">
+   <p>
+  {% if comment.user %}
+   <a href="{{ url_for('getUser', user_id=comment.user.id) }}" style="color: blue">@{{ comment.user.name }} </a> 
+   <b> &#160 {{ comment.timestamp | naturaltime}}</b>
+   <br><br>
+   {{ comment.text | linkify }} 
+   <br>
+   
+   {% else %}
+   <span style="color: red;">Comment deleted</span>
+   {% endif %}
+   </p>
+   </section>
+   <br>
+   {% endfor %}
+   <!-- Comment Form -->
+   <form method="POST" action="{{ url_for('post_comment', cluster_id=cluster.id, thread_id=thread.chatId)}}" class="create-cluster">
+   <textarea type="text" name="text" placeholder="Your comment" required></textarea><br>
+   <button id="clicked" type="submit" class="dashboardBtn">Comment</button>
+   </form>
+   </div>
+   </div>
+   
+   </section>
+   </div>
+   <br>
+   {% endfor %}
+   
+        <section class="create-cluster">
+            <h3>New Thread</h3>
+            <form id="new-thread-form" method="POST" action="{{ url_for('create_thread', cluster_id=cluster.id) }}">
+                <input type="text" name="title" placeholder="Thread title" required />
+                <textarea id="thread-body" name="text" placeholder="Message body" required></textarea><br>
+                <button id="clicked" type="submit" class="dashboardBtn">📢 Submit Thread</button>
+                <span id="start-thread"></span>
+            </form>
+        </section>
+    </div>
+    {% include 'partials/footer.html' %}
+</body>
+
+<script>
+       const playSoundButton = document.getElementById('clicked');
+       const audio = new Audio('{{ url_for('static', filename='ztink.wav') }}');
+
+       playSoundButton.addEventListener('click', () => {
+           audio.play();
+       });
+   </script>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="User, Requests" />
+    <meta name="description" content="All user requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Requests </title>
+    <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+    <style>
+        small, b{
+            color: green;
+        }
+        section{
+            border: ;
+        }
+    </style>
+</head>
+<body>
+    {% include 'partials/header.html' %}
+    <div style="width: 100%">
+    
+    <section style="border: none;">
+    <center>
+    <h2>All open Requests</h2>
+    </center>
+    </section>
+    <br>
+    <p>
+    🪂 <a href="#bottom" >
+    Jumb to New
+    </p>
+    
+    </a>
+        {% for cluster in clusters %}
+        <section class="create-cluster" style="">
+            <center>
+                 <h2>
+                 <a href="{{ url_for('getCluster', id=cluster.id) }}">{{ cluster.name }}</a> Request 
+                 </h2>
+            </center>
+            <br>
+            {% for request in cluster.user_requests %}
+            <div style=" ">
+                <section style="color: black">
+                    <div class="thread">
+                        <strong style="font-size:22px; color: green;"> {{ request.title }}</strong><span> by <a href="{{ url_for('getUser', user_id=request.author) }}" style="color: blue">@{{ request.author_name }}</a></span>
+                        <br>
+                        <p>
+                        <strong style="font-size: 1.2em;">
+                        {{ request.body | linkify }}
+                        </strong>
+                        </p>
+                        <b>{{request.created | naturaltime }}</b>
+                    </section>
+                    <div class="comments">
+                    <br><br>
+                        <h3>📬 Replies</h3>
+                        {% for comment in request.comments %}
+                        <section>
+                        <p>
+                        <a href="{{ url_for('getUser', user_id=comment.user.id) }}" style="color: blue">@{{ comment.user.name }}</a>
+                         <p> {{ comment.text | linkify }}</p>
+                          <b>{{ comment.timestamp | naturaltime }}</b>
+                        </p>
+                        </section>
+                        <br>
+                        {% endfor %}
+                    </div>
+                    <form action="{{ url_for('user_requested_comment', chatId=request.chatId, cluster_id=cluster.id)}}" method="post">
+                        <input type="hidden" name="chatId" value="{{ request.chatId }}">
+                        <textarea type="text" name="text" placeholder="Add Reply" required></textarea><br>
+                        <button type="submit" class="dashboardBtn" style="">Reply</button>
+                    </form>
+                </div>
+                <br><br>
+                <section style="border: ;">
+                <form method="POST" action="{{ url_for('withdraw_request', cluster_id=cluster.id, request_id=request.chatId) }}">
+                <button type="submit" class="dashboardBtn" style="background: red; width: 90%;"><strong> Withdraw and delete</strong></button>
+                </form>
+                </section>
+                
+            {% endfor %}
+            <br>
+        </section>
+        <br><br>
+        {% endfor %}
+    </div>
+    </div>
+    <span id="bottom"></span>
+    {% include 'partials/footer.html' %}
+    
+<script>
+const audio = new Audio("{{ url_for('static', filename='ztink.wav') }}");
+document.addEventListener('click', (event) => {
+    if (event.target.classList.contains('dashboardBtn')) {
+        audio.play();
+    }
+});
+      
+</script>
+<script type="text/javascript" src="{{url_for('static', filename='main.js')}}"></script>
+</body>
+</html>

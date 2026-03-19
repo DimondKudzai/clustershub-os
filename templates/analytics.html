@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="Analytics, ClustersHub" />
+  <meta name="description" content="Clusters Analytics" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics</title>
+  <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}">
+  <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+  <script src="{{ url_for('static', filename='chart.min.js') }}"></script>
+  </head>
+<body>
+ 
+ {% include 'partials/header.html' %}
+ 
+ <h2>📊 Clusters Hub Analytics</h2>
+
+ <div class="container">
+
+ <section class="create-cluster">
+ <p>
+ <ul style="color: black;">
+ <li>Total Users: {{ total_users }}</li>
+ <li>Total Clusters: {{ total_clusters }}</li>
+ <li>Total Cluster Join Requests: {{ total_requests }}</li>
+ <li>Total Messages: {{ total_messages }}</li>
+ <li>Total Threads (Conversations): {{ total_conversations }}</li>
+ </ul>
+ </p>
+ </section>
+
+ <h2>Clusters Stats</h2>
+ 
+ <section>
+ <canvas id="myChart" width="600" height="400"></canvas>
+ 
+ </section>
+ <br><br>
+ <section>
+ <center>
+ <a href="#"> <!--{{ url_for('home') }}-->
+ <button class="dashboardBtn">Create message</button>
+ </a>
+ 
+ </center>
+ </section>
+ 
+ 
+ 
+ <script>
+ const ctx = document.getElementById('myChart').getContext('2d');
+ const myChart = new Chart(ctx, {
+ type: 'radar',
+ data: {
+ labels: {{ labels | safe }},
+ datasets: [{
+ label: 'Members per Cluster',
+ data: {{ data | safe }},
+ backgroundColor: 'rgba(54, 162, 235, 0.6)',
+ borderColor: 'rgba(54, 162, 235, 1)',
+ borderWidth: 1
+ }]
+ },
+ options: {
+ scales: {
+ y: { beginAtZero: true }
+ }
+ }
+ });
+ </script>
+
+
+ </div>
+ 
+ 
+ </section>
+ </div>
+ 
+ {% include 'partials/footer.html' %}
+ 
+ </body>
+ 
+ </html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="keywords" content="User profile, Users" />
+  <meta name="description" content="Detailed User Clusters Hub profile." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+  <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}">
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+  
+  
+ <div class="container">
+ 
+ <section class="profile">
+ 
+ <button class="dashboardBtn" style="float: right;background-color: #1E90FF;" id="share-button">
+    🔗Copy Profile link
+    </button>
+ 
+ <div class="avatar" id="avatar" style="background-color: green; color: white;">                                                                    
+ <script>
+ const fullName = "{{user.full_name}}";
+ if (fullName) {
+ const initials = fullName
+ .split(' ')
+ .map(word => word[0])
+ .join('')
+ .toUpperCase();
+ document.getElementById('avatar').textContent = initials;
+ }
+ </script>
+ </div>
+ <br>
+ <strong style="border-right: 1px solid green;padding-right: 15px;color:black;">{{ user.full_name | e }} </strong>
+ <strong style="padding: 15px"> @{{ user.name | e }}</strong>
+ 
+<br><br>
+ <h3>About User </h3>
+ <section>
+ <p class="about" style="">{{ user.description | linkify }}</p>
+ </section>
+ <br>
+ <strong> Joined </strong><span class="badge">{{ user.joined | naturaltime }}</span>
+ <br><br>
+ 
+ <h3>Skills </h3>
+ <section class="badges">
+ {% for skill in user.get_skills() %}
+ <span class="badge">{{ skill | e }}</span>
+ {% endfor %}
+ </section>
+ <br><br>
+ 
+ <strong>🌐 Location </strong>
+ <span class="badge">{{ user.location | e }}</span>
+ <br><br>
+ 
+
+ <h3> 🔗 Public links</h3>
+ <section class="about_links" >
+ 
+ <strong>
+ <ul style="list-style: square;padding: 12px;color: #1E90FF;">
+<li>{{ user.website | linkify }}</li><br>
+ 
+ {% if user.second_website %} 
+ <li>{{ user.second_website | linkify }}</li>
+ {% endif %}
+ </ul>
+ </strong>
+ 
+ </section>
+ 
+ </div>
+ 
+ 
+{% include 'partials/footer.html' %}
+<script type="text/javascript">
+
+// Get the button element
+const shareButton = document.getElementById('share-button');
+
+// Add an event listener to the button
+shareButton.addEventListener('click', async () => {
+  try {
+    // Get the current URL
+    const url = window.location.href;
+
+    // Copy the URL to the clipboard
+    await navigator.clipboard.writeText(url);
+
+    // Show a success message (optional)
+    alert('Link copied to clipboard!');
+  } catch (error) {
+    console.error('Error copying link to clipboard:', error);
+  }
+});
+
+       const playSoundButton = document.getElementById('share-button');
+       const audio = new Audio('{{ url_for('static', filename='ztink.wav') }}');
+
+       playSoundButton.addEventListener('click', () => {
+           audio.play();
+       });
+ 
+</script>
+</body>
+</html>

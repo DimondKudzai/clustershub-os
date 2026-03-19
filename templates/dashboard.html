@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clusters | Home</title>
+  <meta name="keywords" content="Clusters Hub, Home, Dashboard" />
+  <meta name="description" content="Dashboard Clusters Hub" />
+  <link rel="stylesheet" href="{{url_for('static', filename='createCluster.css')}}"> 
+  <link rel="icon" type="image/jpg" href="{{url_for('static', filename='banner.jpg')}}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+  <style type="text/css">
+  *{ font-family: 'roboto';}
+  </style>
+</head>
+<body>
+
+{% include 'partials/header.html' %}
+  <button id="install-button" class="dashboardBtn" style="display: none;">✨ Install ClustersHub</button>
+  <section class="dashboardContainer" style="margin-top: +10px;">
+  
+  <section style="padding: 5px; border: none; display: flex; align-items: center; gap: 10px;">
+  <h3 style="margin: 0;">
+  <a href="{{ url_for('getUser', user_id=id) }}">@{{ name }}</a>
+  </h3>
+  <h1 style="margin: 0; font-family: 'roboto'; font-weight: bold;">
+  Dashboard
+  </h1>
+  </section>
+
+      <br>
+      <section>
+      <div class="tabs" style="padding-right: 30px;">
+        <a href="{{ url_for('recommended_clusters') }}" > <button class="dashboardBtn" style="" id="mark"><strong>⚡ Exclusive Matches</strong></button></a>
+        <a href="{{ url_for('startCluster') }}" > <button class="dashboardBtn"><strong>⭐ New Cluster</strong></button></a>
+        <a href="{{ url_for('clusters') }}" ><button class="dashboardBtn"><strong>🏠 My Clusters </strong></button></a>
+        <a href="{{ url_for('notifications') }}" ><button class="dashboardBtn"><strong>🔔 Notifications</strong> {% if notificationsCount >= 1 %} <b style="color: yellow; font-size: 16px;">{{ notificationsCount }}</b>{% endif %}</button></a>
+        <a href="{{ url_for('myProfile') }}" > <button class="dashboardBtn"><strong>👤 Profile</strong></button></a>
+     <!--   <a href="{{ url_for('register_update') }}" ><button class="dashboardBtn"><strong>⚙️ Profile Settings</strong></button></a> -->
+        <a href="{{ url_for('about') }}" > <button class="dashboardBtn"><strong>🙏 About - Feedback</strong></button></a>
+        {% if id == 1 or 2 %}
+        <a href="{{ url_for('admin_analytics') }}" >
+         <button class="dashboardBtn" style="background: #1E90FF;"><strong>✍️ Admin</strong></button>
+        </a>
+        {% endif %}
+      </div>
+      </section>
+    </section>
+  
+{% include 'partials/footer.html' %}
+  
+</body>
+<script>
+
+const playSoundButton = document.getElementById('mark');
+const audio = new Audio("{{ url_for('static', filename='ztink.wav') }}");
+
+playSoundButton.addEventListener('click', () => {
+audio.play();
+});
+       
+       
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Prevent the mini-infobar from appearing
+  e.preventDefault();
+  // Stash the event so it can be triggered later
+  deferredPrompt = e;
+  // Show your custom install button
+  showInstallButton();
+});
+
+function showInstallButton() {
+  const installButton = document.getElementById('install-button');
+  installButton.style.display = 'block';
+  installButton.addEventListener('click', () => {
+    // Show the install prompt
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        console.log('User accepted the install prompt');
+      } else {
+        console.log('User dismissed the install prompt');
+      }
+      deferredPrompt = null;
+    });
+  });
+}
+
+</script>
+<script type="text/javascript" src="{{url_for('static', filename='main.js')}}"></script>
+</html>
